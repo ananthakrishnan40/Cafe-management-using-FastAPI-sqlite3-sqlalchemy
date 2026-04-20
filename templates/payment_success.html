@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Completed</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f2f7fb; }
+        .container { max-width: 780px; margin: auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        h1 { color: #2d7a2d; margin-top: 0; }
+        p { line-height: 1.5; }
+        .buttons { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .buttons a { padding: 12px 18px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; }
+        .primary { background: #4bb3a7; }
+        .secondary { background: #007bff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <alert class="success">Payment successful! Your order has been placed.</alert>
+    <div class="container">
+        <h1>Payment Completed</h1>
+        <p>Thank you, <strong>{{ username }}</strong>! Your order has been recorded successfully.</p>
+
+        {% if summary %}
+            <h2>Order Summary</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in summary %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>Rs{{ item.total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="/menu/load_menu" class="secondary">Back to Menu</a>
+            <a href="/orders/history" class="primary">View Order History</a>
+        </div>
+    </div>
+</body>
+</html>

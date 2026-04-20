@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cook - Pending Orders</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .orders {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        .order {
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+        .order-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .order-details p {
+            margin: 4px 0;
+            line-height: 1.35;
+        }
+        .complete {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #fff;
+            background: #28a745;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .complete:hover {
+            background: #218838;
+        }
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pending Orders</h1>
+    <div class="orders">
+        {% if orders %}
+            {% for row in orders %}
+                <div class="order">
+                    <div class="order-details">
+                        <div>
+                            <p><strong>Order #</strong> {{ row.order.id }}</p>
+                            <p><strong>Customer</strong> {{ row.customer.userName }} ({{ row.customer.phoneNumber }})</p>
+                            <p><strong>Status</strong> {{ row.order.status }}</p>
+                        </div>
+                        <div>
+                            <p><strong>Item</strong> {{ row.menu.itemName }}</p>
+                            <p><strong>Qty</strong> {{ row.order.quantity }}</p>
+                            <p><strong>Total</strong> Rs{{ row.order.price }}</p>
+                        </div>
+                    </div>
+                    <form action="/cook/complete" method="post">
+                        <input type="hidden" name="order_id" value="{{ row.order.id }}" />
+                        <button class="complete" type="submit">Mark Complete</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <p>No pending orders right now.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

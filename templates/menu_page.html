@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .total-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c7a62;
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            flex: 1;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .menu-item h3 {
+            margin-top: 0;
+            color: #444;
+        }
+
+        .menu-item p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .menu-item img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 2px solid #ddd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            margin-left: 10px;
+        }
+
+        .menu-item .price {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2c7a62;
+            margin-top: 4px;
+        }
+
+        .menu-item .description {
+            color: #555;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+        }
+
+        .quantity-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .quantity-container label {
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .quantity-container input {
+            width: 60px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .button-container {
+            text-align: center;
+        }
+
+        .button-container button {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(120deg, #ff7a18, #ffb347);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            box-shadow: 0 6px 18px rgba(255, 122, 24, 0.28);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .button-container button:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            box-shadow: 0 10px 22px rgba(255, 122, 24, 0.35);
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ff8a00;
+            background: linear-gradient(125deg, #ffe2b3, #ffac33);
+            color: #742a01;
+            font-weight: 800;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 6px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 14px rgba(255, 138, 0, 0.4);
+        }
+
+        #cartMessage {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 14px;
+            color: #28a745;
+        }
+
+        .payment-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .payment-section button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(120deg, #28a745, #20c997);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .payment-section button:hover {
+            background: linear-gradient(120deg, #218838, #17a2b8);
+        }
+
+        .filter-section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+
+        .filter-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .slider-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .range-slider-wrapper {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, #ff8a00 0%, #ffb347 100%);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #ff7a18, #ffb347);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 122, 24, 0.4);
+            border: 2px solid #fff;
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #ff7a18, #ffb347);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 122, 24, 0.4);
+            border: 2px solid #fff;
+        }
+
+        .price-display {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .price-value {
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            min-width: 80px;
+            text-align: center;
+            color: #ff8a00;
+            font-size: 14px;
+        }
+
+        .filter-reset {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            background: #6c757d;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .filter-reset:hover {
+            background: #5a6268;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .filter-info {
+            font-size: 14px;
+            color: #666;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div></div> <!-- spacer -->
+        <h1>Menu</h1>
+        <div class="total-display">Total: Rs<span id="totalAmount">0</span></div>
+    </div>
+    <div class="nav-links" style="text-align:center; margin-bottom:16px;">
+        <a href="/payment/load_payment" style="margin-right:16px; font-weight:bold; color:#4bb3a7;">View Cart / Checkout</a>
+        <a href="/orders/history" style="margin-right:16px; font-weight:bold; color:#4bb3a7;">Order History</a>
+        {% if user_role == 'manager' %}
+            <a href="/menu/manage" style="margin-right:16px; font-weight:bold; color:#4bb3a7;">Manage Menu</a>
+        {% endif %}
+        {% if user_role == 'cook' or user_role == 'manager' %}
+            <a href="/cook/orders" style="font-weight:bold; color:#4bb3a7;">Cook Orders</a>
+        {% endif %}
+    </div>
+
+    <div class="filter-section">
+        <div class="filter-title">Filter by Price</div>
+        <div class="slider-container">
+            <div class="range-slider-wrapper">
+                <input type="range" id="priceSlider" class="range-slider" min="0" max="10000" value="10000" step="10">
+            </div>
+            <div class="price-display">
+                <span>Range: Rs<span id="minPriceDisplay">0</span> - Rs<span id="maxPriceDisplay">10000</span></span>
+                <button class="filter-reset" onclick="resetFilter()">Reset</button>
+            </div>
+            <div class="filter-info" id="filterInfo"></div>
+        </div>
+    </div>
+
+    <div id="noResultsMessage" class="no-results" style="display:none;">
+        No items found matching your price filter.
+    </div>
+    <div class="menu-container">
+        {% for item in items %}
+            <div class="menu-item" data-price="{{ item.itemPrice }}" data-item-id="{{ item.id }}">
+                <div class="item-details">
+                    <h3>{{ item.itemName }}</h3>
+                    <p class="price">Rs{{ item.itemPrice }}</p>
+                    <p class="description">{{ item.itemDescription }}</p>
+                </div>
+                {% if user_role == 'customer' %}
+                    <form id="cartForm_{{ item.id }}" data-price="{{ item.itemPrice }}">
+                        <input type="hidden" name="menuId" value="{{ item.id }}">
+                        <div class="quantity-container">
+                            <label for="quantity_{{ item.id }}">Qty:</label>
+                            <button type="button" class="qty-btn" data-action="decrement" data-target="quantity_{{ item.id }}">-</button>
+                            <input type="number" id="quantity_{{ item.id }}" name="quantity" min="0" value="0" style="width: 60px; text-align: center;">
+                            <button type="button" class="qty-btn" data-action="increment" data-target="quantity_{{ item.id }}">+</button>
+                        </div>
+                    </form>
+                {% else %}
+                    <p style="font-style: italic; color: #888;">Switch to a customer role to place orders.</p>
+                {% endif %}
+                {% if item.imageBase64 %}
+                    <img src="data:{{ item.imageMimeType }};base64,{{ item.imageBase64 }}" alt="{{ item.itemName }}">
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="payment-section">
+        <button id="proceedToPayment" type="button">Proceed to Payment</button>
+       
+    </div>
+    <script>
+        document.getElementById('proceedToPayment').addEventListener('click', async () => {
+            const forms = document.querySelectorAll('form[id^="cartForm_"]');
+            const promises = [];
+            for (const form of forms) {
+                const menuId = form.querySelector('input[name="menuId"]').value;
+                const quantity = form.querySelector('input[name="quantity"]').value;
+                if (parseInt(quantity) > 0) {
+                    const formData = new FormData();
+                    formData.append('menuId', menuId);
+                    formData.append('quantity', quantity);
+                    promises.push(fetch('/cart/add_to_cart', {
+                        method: 'POST',
+                        body: formData
+                    }));
+                }
+            }
+            try {
+                await Promise.all(promises);
+                window.location.href = '/payment/load_payment';
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                alert('Error updating cart. Please try again.');
+            }
+        });
+
+        // Handle quantity buttons
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('qty-btn')) {
+                const action = e.target.getAttribute('data-action');
+                const targetId = e.target.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                let value = Number(input.value) || 0;
+                if (action === 'increment') {
+                    value++;
+                } else if (action === 'decrement') {
+                    value = Math.max(0, value - 1);
+                }
+                input.value = value;
+                updateTotal();
+            }
+        });
+
+        // Update total on input change
+        document.addEventListener('input', (e) => {
+            if (e.target.name === 'quantity') {
+                updateTotal();
+            }
+        });
+
+        function updateTotal() {
+            let total = 0;
+            const forms = document.querySelectorAll('form[id^="cartForm_"]');
+            forms.forEach(form => {
+                const price = parseFloat(form.getAttribute('data-price')) || 0;
+                const quantity = parseInt(form.querySelector('input[name="quantity"]').value) || 0;
+                total += price * quantity;
+            });
+            document.getElementById('totalAmount').textContent = total.toFixed(2);
+        }
+
+        // Price filter functionality with range slider
+        const priceSlider = document.getElementById('priceSlider');
+        const minPriceDisplay = document.getElementById('minPriceDisplay');
+        const maxPriceDisplay = document.getElementById('maxPriceDisplay');
+        let globalMinPrice = 0;
+        let globalMaxPrice = 10000;
+
+        // Calculate actual min and max prices from items
+        function initializePriceRange() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            let minPrice = Infinity;
+            let maxPrice = 0;
+
+            menuItems.forEach(item => {
+                const price = parseFloat(item.getAttribute('data-price')) || 0;
+                minPrice = Math.min(minPrice, price);
+                maxPrice = Math.max(maxPrice, price);
+            });
+
+            if (minPrice === Infinity) minPrice = 0;
+            globalMinPrice = minPrice;
+            globalMaxPrice = maxPrice;
+
+            // Set slider attributes
+            priceSlider.min = globalMinPrice;
+            priceSlider.max = globalMaxPrice;
+            priceSlider.value = globalMaxPrice;
+
+            // Update display
+            minPriceDisplay.textContent = Math.round(globalMinPrice);
+            maxPriceDisplay.textContent = Math.round(globalMaxPrice);
+
+            filterByPrice();
+        }
+
+        priceSlider.addEventListener('input', filterByPrice);
+
+        function filterByPrice() {
+            const maxPriceFilter = parseFloat(priceSlider.value) || globalMaxPrice;
+            const minPriceFilter = globalMinPrice;
+            const menuItems = document.querySelectorAll('.menu-item');
+            let visibleCount = 0;
+
+            menuItems.forEach(item => {
+                const price = parseFloat(item.getAttribute('data-price')) || 0;
+                const isInRange = price >= minPriceFilter && price <= maxPriceFilter;
+                item.style.display = isInRange ? '' : 'none';
+                if (isInRange) visibleCount++;
+            });
+
+            // Update display values
+            maxPriceDisplay.textContent = Math.round(maxPriceFilter);
+
+            // Show/hide no results message
+            const noResultsMessage = document.getElementById('noResultsMessage');
+            noResultsMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+
+            // Update filter info
+            updateFilterInfo(minPriceFilter, maxPriceFilter, visibleCount);
+        }
+
+        function updateFilterInfo(minPrice, maxPrice, count) {
+            const filterInfo = document.getElementById('filterInfo');
+            if (parseInt(count) === document.querySelectorAll('.menu-item').length) {
+                filterInfo.textContent = `Showing all ${count} item(s)`;
+            } else {
+                filterInfo.textContent = `Showing ${count} item(s)`;
+            }
+        }
+
+        function resetFilter() {
+            priceSlider.value = globalMaxPrice;
+            filterByPrice();
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            initializePriceRange();
+        });
+
+        // Initial total calculation
+        updateTotal();
+    </script>
+</body>
+</html>

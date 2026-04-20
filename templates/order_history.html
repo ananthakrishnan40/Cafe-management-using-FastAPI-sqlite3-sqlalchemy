@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order History</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f8f9fb; }
+        .container { max-width: 900px; margin: auto; }
+        h1 { color: #333; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #f2f2f2; }
+        .status-pending { color: #c08800; font-weight: bold; }
+        .status-completed { color: #2d7a2d; font-weight: bold; }
+        .status-canceled { color: #dc3545; font-weight: bold; }
+        .nav { margin-bottom: 16px; text-align: center; }
+        .nav a { color: #4bb3a7; font-weight: bold; margin: 0 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Order History</h1>
+        <div class="nav">
+            <a href="/menu/load_menu">Back to Menu</a>
+            <a href="/payment/load_payment">View Cart</a>
+        </div>
+
+        {% if orders %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.menuName }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>Rs{{ order.price }}</td>
+                            <td class="status-{{ order.status }}">{{ order.status }}</td>
+                            <td>{{ order.created_at }}</td>
+                            <td>
+                                {% if order.status == 'pending' %}
+                                    <button onclick="cancelOrder({{ order.id }})" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Cancel</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No orders found yet.</p>
+        {% endif %}
+    </div>
+    <script>
+        async function cancelOrder(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                try {
+                    const response = await fetch(`/orders/cancel/${orderId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    if (response.ok) {
+                        alert('Order canceled successfully');
+                        location.reload();
+                    } else {
+                        const error = await response.json();
+                        alert('Error: ' + error.detail);
+                    }
+                } catch (error) {
+                    alert('Error canceling order');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
